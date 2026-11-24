@@ -1,0 +1,26 @@
+---
+// Generated shield crest (pure SVG). Put your own crest file in /public and pass `src` to replace it.
+import { onColour } from '../lib/colour.ts';
+interface Props { initials: string; primary: string; secondary: string; size?: number; label: string; year?: number | string; src?: string; class?: string }
+const { initials, primary, secondary, size = 40, label, year, src, class: cls } = Astro.props;
+const g = globalThis as { __crest?: number };
+const uid = `c${(g.__crest = (g.__crest ?? 0) + 1)}`;
+const onP = onColour(primary);
+const onS = onColour(secondary);
+const shield = 'M5 5H95V57C95 86 74 103 50 115C26 103 5 86 5 57Z';
+const fs = initials.length > 2 ? 34 : 44;
+const w = Math.round(size * 100 / 120);
+---
+{src ? <img src={src} alt={label} width={w} height={size} class={cls} /> : (
+  <svg viewBox="0 0 100 120" width={w} height={size} role={label ? "img" : undefined} aria-label={label || undefined} aria-hidden={label ? undefined : "true"} class={cls}>
+    <defs><clipPath id={uid}><path d={shield} /></clipPath></defs>
+    <g clip-path={`url(#${uid})`}>
+      <rect width="100" height="120" fill={primary} />
+      <rect width="100" height="32" fill={secondary} />
+      <rect y="32" width="100" height="3" fill="#16181D" opacity=".85" />
+    </g>
+    {year && <text x="50" y="18.5" dy=".35em" text-anchor="middle" font-family="Sofia Sans Extra Condensed Variable, Arial Narrow, sans-serif" font-weight="700" font-size="17" fill={onS} letter-spacing="2">{year}</text>}
+    <text x="50" y="72" dy=".35em" text-anchor="middle" font-family="Sofia Sans Extra Condensed Variable, Arial Narrow, sans-serif" font-weight="800" font-size={fs} fill={onP} letter-spacing="1">{initials}</text>
+    <path d={shield} fill="none" stroke="#16181D" stroke-width="2.5" />
+  </svg>
+)}

@@ -1,0 +1,12 @@
+# One team's season. Demo data: every club here is fictional.
+- { id: f01, date: 2026-09-06, kickoff: "10:30", opponent: Marlow End, initials: ME, colours: ["#B3202C", "#FFFFFF"], venue: H, status: played, us: 3, them: 1 }
+- { id: f02, date: 2026-09-13, kickoff: "10:30", opponent: Tolley Rangers, initials: TR, colours: ["#0F5132", "#F5F6F2"], venue: A, status: played, us: 0, them: 0 }
+- { id: f03, date: 2026-09-27, kickoff: "10:30", opponent: Castle Inn, initials: CI, colours: ["#16181D", "#E9B824"], venue: H, status: played, us: 2, them: 4 }
+- { id: f04, date: 2026-10-11, kickoff: "10:30", opponent: Brookside Athletic, initials: BA, colours: ["#7FB2E5", "#16181D"], venue: A, status: played, us: 1, them: 2 }
+- { id: f05, date: 2026-10-25, kickoff: "10:30", opponent: Hatchley Vets, initials: HV, colours: ["#4B2A7B", "#FFFFFF"], venue: H, status: played, us: 5, them: 2 }
+- { id: f06, date: 2026-11-08, kickoff: "10:30", opponent: Old Mill, initials: OM, colours: ["#D9661F", "#16181D"], venue: A, status: postponed }
+- { id: f07, date: 2026-11-22, kickoff: "10:30", opponent: Saxon Green, initials: SG, colours: ["#3C5A2A", "#F5F6F2"], venue: H, status: played, us: 2, them: 2 }
+- { id: f08, date: 2026-11-29, kickoff: "10:30", opponent: Marlow End, initials: ME, colours: ["#B3202C", "#FFFFFF"], venue: A }
+- { id: f09, date: 2026-12-06, kickoff: "10:30", opponent: Tolley Rangers, initials: TR, colours: ["#0F5132", "#F5F6F2"], venue: H }
+- { id: f10, date: 2026-12-13, kickoff: "10:30", opponent: Castle Inn, initials: CI, colours: ["#16181D", "#E9B824"], venue: A }
+- { id: f11, date: 2027-01-10, kickoff: "10:30", opponent: Old Mill, initials: OM, colours: ["#D9661F", "#16181D"], venue: H }

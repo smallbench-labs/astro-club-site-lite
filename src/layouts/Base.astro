@@ -1,0 +1,49 @@
+---
+import '../styles/global.css';
+import display from '@fontsource-variable/sofia-sans-extra-condensed/files/sofia-sans-extra-condensed-latin-wght-normal.woff2?url';
+import text from '@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2?url';
+import Crest from '../components/Crest.astro';
+import { club } from '../club.config';
+import { onColour, contrast } from '../lib/colour.ts';
+interface Props { title?: string; description?: string; jsonld?: object; noindex?: boolean }
+const { title, description = `${club.name}: fixtures, results and the league table.`, jsonld, noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const fullTitle = title ? `${title} · ${club.name}` : `${club.name} — fixtures, results and table`;
+const vars = `--club-1:${club.colours.primary};--club-2:${club.colours.secondary};--on-club-1:${onColour(club.colours.primary)};--on-club-2:${onColour(club.colours.secondary)};--club-text:${contrast(club.colours.primary, '#F5F6F2') >= 4.5 ? club.colours.primary : '#16181D'}`;
+---
+<!doctype html>
+<html lang={club.locale} style={vars}>
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  {noindex && <meta name="robots" content="noindex" />}
+  <meta name="theme-color" content={club.colours.primary} />
+  <link rel="preload" href={display} as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href={text} as="font" type="font/woff2" crossorigin />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  {jsonld && <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonld)} />}
+</head>
+<body class="min-h-dvh flex flex-col">
+  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:p-3 focus:bg-ink focus:text-paper">Skip to content</a>
+  <div class="stripe" aria-hidden="true"></div>
+  <header class="container-x">
+    <div class="flex items-center gap-3 py-4 border-b-2 border-ink">
+      <a href="/" class="flex items-center gap-3 ink-link" aria-label={`${club.name}, home`}>
+        <Crest initials={club.initials} primary={club.colours.primary} secondary={club.colours.secondary} size={52} label="" year={club.founded} />
+        <span class="leading-none"><span class="block font-display font-extrabold uppercase text-[28px]">{club.name}</span><span class="label text-ink-2">{club.team} · {club.season}</span></span>
+      </a>
+    </div>
+  </header>
+  <main id="main" class="flex-1"><slot /></main>
+  <footer class="mt-16">
+    <div class="stripe" aria-hidden="true"></div>
+    <div class="bg-ink text-paper"><div class="container-x py-8 sm flex flex-wrap gap-x-8 gap-y-2 justify-between">
+      <p><a class="underline underline-offset-2" href={`mailto:${club.email}`}>{club.email}</a></p>
+      {club.demo && <p><strong>Demo club.</strong> All names, fixtures and results are fictional.</p>}
+      <p><a class="underline underline-offset-2" href={club.themeCredit.url}>{club.themeCredit.label}</a> · MIT</p>
+    </div></div>
+  </footer>
+</body>
+</html>

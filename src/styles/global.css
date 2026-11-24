@@ -1,0 +1,97 @@
+@import "tailwindcss";
+@import "@fontsource-variable/sofia-sans-extra-condensed/wght.css";
+@import "@fontsource-variable/atkinson-hyperlegible-next/wght.css";
+@import "@fontsource-variable/atkinson-hyperlegible-next/wght-italic.css";
+
+/* Design tokens — "Fixture card & honours board". --club-1 / --club-2 are set from club.config.ts in Base.astro. */
+:root {
+  --paper:#F5F6F2; --paper-2:#EAECE5; --ink:#16181D; --ink-2:#5A5F66; --line:#CDD1C8;
+  --club-1:#6E1E2B; --club-2:#9CC3E4; --on-club-1:#FFFFFF; --on-club-2:#16181D; --club-text:#6E1E2B;
+  --board:#1B2A22; --gold:#C9A55A; --gold-2:#E8D9B0;
+  --win:#1F5E3A; --draw:#5A5F66; --loss:#8A2A1E;
+}
+
+@theme inline {
+  --color-paper: var(--paper); --color-paper-2: var(--paper-2); --color-ink: var(--ink); --color-ink-2: var(--ink-2); --color-line: var(--line);
+  --color-club-1: var(--club-1); --color-club-2: var(--club-2); --color-on-club-1: var(--on-club-1); --color-on-club-2: var(--on-club-2); --color-club-text: var(--club-text);
+  --color-board: var(--board); --color-gold: var(--gold); --color-gold-2: var(--gold-2);
+  --font-display: "Sofia Sans Extra Condensed Variable", "Arial Narrow", "Roboto Condensed", sans-serif-condensed, sans-serif;
+  --font-sans: "Atkinson Hyperlegible Next Variable", "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  --radius-*: initial;
+  --shadow-*: initial;
+}
+
+@layer base {
+html { background: var(--paper); color: var(--ink); font-family: var(--font-sans); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, .display { font-family: var(--font-display); text-wrap: balance; }
+p { text-wrap: pretty; }
+::selection { background: var(--club-1); color: var(--on-club-1); }
+:focus-visible { outline: 2px solid var(--club-text); outline-offset: 2px; }
+a, button { transition: color .12s, background-color .12s, border-color .12s; }
+table { border-collapse: collapse; width: 100%; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+}
+
+@layer components {
+.grid > * { min-width: 0; }
+.container-x { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: 16px; }
+@media (min-width: 640px) { .container-x { padding-inline: 24px; } }
+.section { padding-block: 40px; }
+@media (min-width: 768px) { .section { padding-block: 64px; } }
+
+/* Type */
+.label { font-family: var(--font-display); font-size: 14px; line-height: 16px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+.meta { font-size: 14px; line-height: 20px; color: var(--ink-2); }
+.sm { font-size: 15px; line-height: 22px; }
+/* Numbers (kick-offs, scores, table columns): the condensed display face with tabular figures, like a ground scoreboard. */
+.num { font-family: var(--font-display); font-variant-numeric: tabular-nums lining-nums; font-feature-settings: "tnum", "lnum"; font-weight: 600; letter-spacing: .01em; }
+.tbl .num { font-size: 18px; }
+.h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(60px, 10vw, 136px); line-height: .84; letter-spacing: -.005em; text-transform: uppercase; }
+.h2 { font-family: var(--font-display); font-weight: 800; font-size: 34px; line-height: 1; letter-spacing: .01em; text-transform: uppercase; }
+@media (min-width: 768px) { .h2 { font-size: 42px; } }
+.h3 { font-family: var(--font-display); font-weight: 700; font-size: 24px; line-height: 1.05; }
+.caps { text-transform: uppercase; letter-spacing: .03em; }
+
+/* Links */
+.link { color: var(--club-text); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.link:hover { text-decoration-thickness: 2px; }
+.ink-link { text-decoration: none; }
+.ink-link:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.more { font-family: var(--font-display); font-weight: 700; font-size: 17px; letter-spacing: .05em; text-transform: uppercase; display: inline-flex; align-items: center; min-height: 44px; gap: .35em; color: var(--ink); }
+.more:hover { color: var(--club-text); }
+
+/* Club stripe: the two colours, as on the fixture card */
+.stripe { height: 8px; background: linear-gradient(to bottom, var(--club-1) 0 5px, var(--club-2) 5px 8px); }
+
+/* Section head: 2px ink rule, caps heading, action on the right */
+.shead { display: flex; align-items: end; justify-content: space-between; gap: 16px; border-top: 2px solid var(--ink); padding-top: 12px; margin-bottom: 20px; }
+
+/* Tables */
+.tbl { font-size: 15px; }
+.tbl caption { text-align: left; }
+.tbl thead th { font-family: var(--font-display); font-weight: 700; font-size: 14px; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-2); text-align: left; padding: 6px 8px; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+.tbl td, .tbl tbody th { padding: 9px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; text-align: left; font-weight: inherit; }
+.tbl tbody th.cell { padding-block: 0; }
+.tbl th:first-child, .tbl td:first-child { padding-left: 0; }
+.tbl th:last-child, .tbl td:last-child { padding-right: 0; }
+.tbl .r { text-align: right; }
+.tbl .c { text-align: center; }
+.tbl tr.us td, .tbl tr.us th { font-weight: 700; background: color-mix(in srgb, var(--club-2) 22%, transparent); }
+.tbl tr.us td:first-child { box-shadow: inset 4px 0 0 var(--club-1); padding-left: 10px; }
+.tbl tr.band th { font-family: var(--font-display); font-weight: 700; font-size: 14px; letter-spacing: .07em; text-transform: uppercase; background: var(--paper-2); color: var(--ink); border-bottom: 1px solid var(--line); padding: 6px 8px; }
+.tbl tr.cut td, .tbl tr.cut th { border-bottom: 1px dashed var(--ink-2); }
+
+/* Result chip: letter always shown, colour is secondary */
+.res { display: inline-grid; place-items: center; width: 24px; height: 24px; font-family: var(--font-display); font-weight: 800; font-size: 15px; color: #fff; }
+.res-W { background: var(--win); } .res-D { background: var(--draw); } .res-L { background: var(--loss); }
+.status { font-family: var(--font-display); font-weight: 700; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; border: 1px solid currentColor; padding: 1px 6px; color: var(--loss); white-space: nowrap; }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; gap: .5em; min-height: 44px; padding: 0 16px; font-family: var(--font-display); font-weight: 700; font-size: 18px; letter-spacing: .05em; text-transform: uppercase; border: 2px solid var(--ink); }
+.btn:hover { background: var(--ink); color: var(--paper); }
+.btn-club { background: var(--club-1); color: var(--on-club-1); border-color: var(--club-1); }
+.btn-club:hover { background: var(--ink); border-color: var(--ink); }
+
+.scroll-x { position: relative; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+}
+@media print { .no-print { display: none !important; } }
