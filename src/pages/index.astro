@@ -10,11 +10,19 @@ const day = (d: Date) => fmt(d, { weekday: 'short', day: 'numeric', month: 'shor
 const all = (await getCollection('fixtures')).map((f) => ({ ...f.data, id: f.id })).sort((a, b) => a.date.getTime() - b.date.getTime());
 const upcoming = all.filter((f) => iso(f.date) >= today && f.status !== 'played');
 const played = all.filter((f) => iso(f.date) < today).reverse();
+const groups = [{ label: 'Coming up', rows: upcoming }, { label: 'Results', rows: played }].filter((g) => g.rows.length);
 const next = upcoming.find((f) => f.status === 'scheduled');
 const table = (await getCollection('table')).map((t) => t.data);
 const res = (f: (typeof all)[number]) => (f.us! > f.them! ? 'W' : f.us! < f.them! ? 'L' : 'D');
 const us = { name: club.short, initials: club.initials, colours: [club.colours.primary, club.colours.secondary] as [string, string] };
-const jsonld = { '@context': 'https://schema.org', '@type': 'SportsTeam', name: `${club.name} ${club.team}`, sport: 'Association football', memberOf: { '@type': 'SportsOrganization', name: club.league } };
+const site = new URL('/', Astro.site).href;
+const jsonld = {
+  '@context': 'https://schema.org', '@type': 'SportsTeam', '@id': `${site}#team`, name: `${club.name} ${club.team}`, url: site, sport: 'Association football', email: club.email,
+  foundingDate: String(club.founded),
+  memberOf: { '@type': 'SportsOrganization', name: club.league, ...(club.tableUrl ? { url: club.tableUrl } : {}) },
+  location: { '@type': 'SportsActivityLocation', name: club.ground, address: { '@type': 'PostalAddress', streetAddress: club.address[1], addressLocality: club.address[2], postalCode: club.address.at(-1) } },
+};
+const asOf = fmt(new Date(club.tableAsOf + 'T00:00:00Z'), { day: 'numeric', month: 'long', year: 'numeric' });
 ---
 <Base jsonld={jsonld}>
   {next && (
@@ -46,14 +54,17 @@ const jsonld = { '@context': 'https://schema.org', '@type': 'SportsTeam', name: 
         <caption class="sr-only">{club.team} fixtures and results, {club.season}</caption>
         <thead><tr><th scope="col">Date</th><th scope="col" class="c">H/A</th><th scope="col">Opponent</th><th scope="col" class="r">KO / Score</th></tr></thead>
         <tbody>
-          {[...upcoming, ...played].map((f) => (
+          {groups.map((g) => (<>
+            <tr class="band"><th scope="colgroup" colspan="4">{g.label}</th></tr>
+            {g.rows.map((f) => (
             <tr>
               <td class="whitespace-nowrap font-display font-bold uppercase tracking-[.04em] text-[18px]">{day(f.date)}</td>
               <td class="c num">{f.venue}</td>
               <td><span class="flex items-center gap-2.5 min-h-11"><Crest initials={f.initials} primary={f.colours[0]} secondary={f.colours[1]} size={26} label="" /><span class="font-display font-bold text-[19px] leading-tight">{f.opponent}</span></span></td>
               <td class="r whitespace-nowrap">{f.status === 'postponed' ? <span class="status">Postponed</span> : f.status === 'played' ? <><span class="num">{f.us}–{f.them}</span> <span class={`res res-${res(f)} ml-2`}><span aria-hidden="true">{res(f)}</span><span class="sr-only">{{ W: 'Won', D: 'Drawn', L: 'Lost' }[res(f)]}</span></span></> : <span class="num">{f.kickoff ?? 'TBC'}</span>}</td>
             </tr>
-          ))}
+            ))}
+          </>))}
         </tbody>
       </table>
     </section>
@@ -61,15 +72,32 @@ const jsonld = { '@context': 'https://schema.org', '@type': 'SportsTeam', name: 
       <section aria-labelledby="tb-h">
         <div class="shead"><h2 id="tb-h" class="h2">Table</h2></div>
         <table class="tbl">
-          <caption class="text-left pb-3"><span class="block font-display font-bold text-[22px]">{club.league}</span><span class="meta">Copied from the league website</span></caption>
+          <caption class="text-left pb-3"><span class="block font-display font-bold text-[22px]">{club.league}</span><span class="meta">As of {asOf}{club.tableUrl && <> · <a class="link" href={club.tableUrl}>official table</a></>}</span></caption>
           <thead><tr><th scope="col" class="r">Pos</th><th scope="col">Team</th><th scope="col" class="r">P</th><th scope="col" class="r">GD</th><th scope="col" class="r">Pts</th></tr></thead>
           <tbody>{table.map((r, i) => <tr class:list={[r.us && 'us']}><td class="r num">{i + 1}</td><th scope="row" class="font-display font-bold text-[19px]">{r.team}</th><td class="r num">{r.p}</td><td class="r num">{r.gd > 0 ? `+${r.gd}` : r.gd}</td><td class="r num font-bold">{r.pts}</td></tr>)}</tbody>
         </table>
       </section>
       <section aria-labelledby="tr-h">
         <div class="shead"><h2 id="tr-h" class="h2">Training</h2></div>
-        {club.training.map((t) => <p><span class="font-display font-bold uppercase text-[20px]">{t.day}</span> <span class="num">{t.time}</span><span class="block meta">{t.venue}</span></p>)}
-        <p class="mt-4">New players welcome. <a class="link" href={`mailto:${club.email}`}>Email the club</a>.</p>
+        {club.training.map((t) => <p><span class="font-display font-bold uppercase text-[20px]">{t.day}</span> <span class="num text-[18px]">{t.time}</span><span class="block meta">{t.venue}</span></p>)}
+      </section>
+    </aside>
+  </div>
+  <div class="container-x section !pt-0 grid gap-12 lg:grid-cols-12 lg:gap-10">
+    <section aria-labelledby="ab-h" class="lg:col-span-7">
+      <div class="shead"><h2 id="ab-h" class="h2">About the team</h2></div>
+      <div class="prose-club space-y-4">{club.about.map((p) => <p>{p}</p>)}</div>
+    </section>
+    <aside class="lg:col-span-5 space-y-12">
+      <section aria-labelledby="jn-h">
+        <div class="shead"><h2 id="jn-h" class="h2">Play for us</h2></div>
+        <p>{club.join}</p>
+        <p class="mt-4"><a class="btn btn-club" href={`mailto:${club.email}`}>Email the club</a></p>
+      </section>
+      <section aria-labelledby="wh-h">
+        <div class="shead"><h2 id="wh-h" class="h2">Where we play</h2></div>
+        <address class="not-italic text-[18px] leading-[1.55]">{club.address.map((l) => <>{l}<br /></>)}</address>
+        {club.mapUrl && <p class="mt-3"><a class="link" href={club.mapUrl}>Map</a></p>}
       </section>
     </aside>
   </div>

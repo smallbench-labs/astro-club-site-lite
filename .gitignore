@@ -3,15 +3,9 @@
 .astro/
 .env*
 /reports/
-/.sources/
 dist/
 node_modules/
-# Only a few reference screenshots are versioned
-
+/shots/*
+!/shots/home.png
 !/shots/home-1440.png
 !/shots/home-390.png
-!/shots/books-1440.png
-!/shots/books_lady-with-the-dog-1440.png
-!/shots/books_lady-with-the-dog-390.png
-!/shots/catalogue_spring-2027-1440.png
-!/shots/print-catalogue-a4-1.png

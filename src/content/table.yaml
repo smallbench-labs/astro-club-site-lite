@@ -1,9 +1,9 @@
 # Copy the table from your league's website after each round (Lite does not calculate it).
-- { id: t1, team: Castle Inn, p: 7, w: 5, d: 1, l: 1, gd: 9, pts: 16 }
+- { id: t1, team: Kestlow Arms, p: 7, w: 5, d: 1, l: 1, gd: 9, pts: 16 }
 - { id: t2, team: Tolley Rangers, p: 7, w: 4, d: 2, l: 1, gd: 6, pts: 14 }
-- { id: t3, team: Wexcombe Sunday, p: 6, w: 2, d: 2, l: 2, gd: 2, pts: 8, us: true }
-- { id: t4, team: Brookside Athletic, p: 7, w: 2, d: 2, l: 3, gd: -1, pts: 8 }
+- { id: t3, team: Corrandale Sunday, p: 6, w: 2, d: 2, l: 2, gd: 2, pts: 8, us: true }
+- { id: t4, team: Ottercleave Athletic, p: 7, w: 2, d: 2, l: 3, gd: -1, pts: 8 }
 - { id: t5, team: Saxon Green, p: 6, w: 2, d: 1, l: 3, gd: -2, pts: 7 }
-- { id: t6, team: Old Mill, p: 6, w: 1, d: 3, l: 2, gd: -3, pts: 6 }
-- { id: t7, team: Marlow End, p: 7, w: 1, d: 2, l: 4, gd: -5, pts: 5 }
+- { id: t6, team: Thistlecombe, p: 6, w: 1, d: 3, l: 2, gd: -3, pts: 6 }
+- { id: t7, team: Sedgewold, p: 7, w: 1, d: 2, l: 4, gd: -5, pts: 5 }
 - { id: t8, team: Hatchley Vets, p: 6, w: 1, d: 1, l: 4, gd: -6, pts: 4 }
